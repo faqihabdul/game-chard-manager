@@ -1,0 +1,831 @@
+:root {
+    --body-font: "Hanken Grotesk", sans-serif;
+    --headline-font: "Libre Caslon Text", serif;
+    --body-dark-mode: #0f0f0f;
+    --content-dark-mode: #1e1d1d;
+    --primary-color: #b87aed;
+    --primary-hover: #c994f5;
+    --primary-dark: #8b5bc4;
+    --text-color: #b0b0b0;
+    --color-mode: #f0f0f0;
+    --title-color: #DDB7FF;
+    --subtitle-color: #c9a3e8;
+
+    --box-shadow-btn: 0px 3px 25px -5px var(--primary-color);
+
+    --role-mode: rgba(80, 50, 110, 0.55);
+    --skill-bg: rgba(80, 50, 110, 0.5);
+    --skill-text: #e0d0f0;
+
+    --input-bg: rgba(50, 48, 55, 0.8);
+    --input-border: rgba(237, 158, 255, 0.3);
+    --input-border-hover: rgba(200, 80, 255, 0.7);
+
+    --header-border: rgba(150, 150, 150, 0.25);
+
+    /* fallback empty values for light-mode-only variables */
+    --shadow-light-mode: none;
+    --border-light-mode: none;
+    --input-light-mode: var(--input-bg);
+}
+
+
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body {
+    background-color: var(--body-dark-mode);
+}
+
+/* headernya */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 65px;
+    line-height: 65px;
+    background-color: var(--content-dark-mode);
+    border-bottom: 1px solid var(--header-border);
+    padding: 0 5px;
+}
+
+header h1 {
+    margin-left: 15px;
+    font-size: 27px;
+    font-family: var(--headline-font);
+    color: var(--primary-color);
+}
+
+header button {
+    margin-right: 15px;
+    font-size: 20px;
+    color: white;
+    background-color: #5a10a0;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+header button:hover {
+    background-color: #6e20b8;
+    box-shadow: var(--box-shadow-btn);
+    transform: scale(1.1);
+}
+
+/* main */
+main {
+    width: 100%;
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+/* class content */
+.content-karakter {
+    width: 100%;
+    display: flex;
+}
+
+/* bagian profile */
+.profile-container {
+    width: 45%;
+    margin-right: 15px;
+    background-color: var(--content-dark-mode);
+    border-radius: 10px;
+    padding: 18px;
+
+    /* untuk light mode */
+    box-shadow: var(--shadow-light-mode);
+    border: var(--border-light-mode);
+}
+
+
+/* img di dalam profile */
+.container-img {
+    margin: 15px auto;
+    width: 200px;
+    height: 200px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    overflow: hidden;
+    transition: box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+
+.container-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.container-img:hover {
+    box-shadow: 0 0 40px -5px var(--primary-color);
+    transform: scale(1.03);
+}
+
+/* bagian di container text */
+.text-container {
+    text-align: center;
+}
+
+.text-container h2 {
+    color: var(--primary-color);
+    font-size: 33px;
+    text-transform: capitalize;
+    font-family: var(--body-font);
+}
+
+.text-container #title-karakter {
+    color: var(--title-color);
+    text-transform: capitalize;
+    margin-bottom: 3px;
+    font-family: var(--body-font);
+}
+
+.text-container #role-karakter {
+    border: 1px solid var(--primary-color);
+    width: fit-content;
+    padding: 7px 30px;
+    margin: 17px auto;
+    border-radius: 15px;
+    color: var(--color-mode);
+    background-color: var(--role-mode);
+    font-family: var(--body-font);
+    text-transform: capitalize;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.text-container #role-karakter:hover {
+    background-color: var(--primary-dark);
+    color: #f0f0f0;
+    box-shadow: 0 2px 15px -3px var(--primary-color);
+}
+
+.text-container #deskripsi-karakter {
+    color: var(--text-color);
+    font-family: var(--body-font);
+    line-height: 1.6;
+}
+
+/* untuk memflexkan active skills dan stats */
+.flex-column {
+    display: flex;
+    flex-direction: column;
+    width: 55%;
+}
+
+/* stats karakter */
+.stats-container {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.card-stats {
+    padding: 12px 30px;
+    text-align: center;
+    background-color: var(--content-dark-mode);
+    border-radius: 10px;
+    font-size: 23px;
+    font-family: var(--body-font);
+    width: 30%;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+
+    /* untuk light mode */
+    box-shadow: var(--shadow-light-mode);
+    border: var(--border-light-mode);
+}
+
+.card-stats:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px -8px var(--primary-color);
+}
+
+.card-stats p {
+    color: var(--color-mode);
+}
+
+.card-stats .fa-heart {
+    color: #ef4444;
+}
+
+.card-stats .fa-hand-fist {
+    color: #38bdf8;
+}
+
+.card-stats .fa-shield {
+    color: #6388f0;
+}
+
+/* skills active */
+.skill-active {
+    background-color: var(--content-dark-mode);
+    height: 100%;
+    border-radius: 10px;
+    padding: 18px;
+
+    /* untuk light mode */
+    box-shadow: var(--shadow-light-mode);
+    border: var(--border-light-mode);
+}
+
+.judul-skills i {
+    color: var(--primary-color);
+    margin-right: 8px;
+}
+
+.skill-active .judul-skills {
+    color: var(--color-mode);
+    font-size: 21px;
+    text-transform: capitalize;
+    font-family: var(--body-font);
+}
+
+/* list skills */
+.list-skills {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.list-skills span {
+    background-color: var(--skill-bg);
+    padding: 8px 15px;
+    width: fit-content;
+    border-radius: 50px;
+    text-transform: capitalize;
+    color: var(--skill-text);
+    font-family: var(--body-font);
+    font-size: 14px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.3s ease;
+    cursor: default;
+    display: inline-block;
+}
+
+.list-skills span:hover {
+    border-color: var(--primary-color);
+    background-color: var(--primary-dark);
+    color: #f0f0f0;
+    transform: translateY(-2px);
+}
+
+/* bagian ubah informasi */
+.ubah-informasi .judul {
+    margin: 40px auto;
+    font-family: var(--headline-font);
+    color: var(--color-mode);
+}
+
+.ubah-informasi .deskirpsi-judul-form {
+    margin: -35px auto 40px;
+    font-family: var(--body-font);
+    color: var(--subtitle-color);
+    font-size: 18px;
+}
+
+.flex-container {
+    display: flex;
+}
+
+/* form */
+form,
+.skills-manage-container {
+    width: 50%;
+    background-color: var(--content-dark-mode);
+    border-radius: 10px;
+    padding: 23px;
+
+    /* lightmode */
+    box-shadow: var(--shadow-light-mode);
+    border: var(--border-light-mode);
+}
+
+form {
+    margin-right: 18px;
+}
+
+form h3 {
+    color: var(--color-mode);
+    font-family: var(--headline-font);
+    font-size: 21px;
+}
+
+form h3 i {
+    margin-right: 10px;
+    color: var(--primary-color);
+}
+
+form label {
+    display: block;
+    text-transform: uppercase;
+    color: var(--color-mode);
+    font-family: var(--body-font);
+    font-size: 14px;
+}
+
+form input,
+textarea {
+    padding: 8px 10px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 7px;
+    color: var(--color-mode);
+    font-family: var(--body-font);
+    width: 100%;
+    margin-top: 5px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    /* untuk light mode */
+    background-color: var(--input-light-mode);
+}
+
+form input:hover,
+textarea:hover,
+.manage-skill-input input:hover,
+.manage-skill-input #add-skill:hover {
+    border-color: var(--input-border-hover);
+}
+
+form input:focus,
+textarea:focus,
+.manage-skill-input input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(184, 122, 237, 0.2);
+}
+
+
+
+/* form input bagian nama dan title */
+form .input-nama-title {
+    margin: 20px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.input-nama-title .name-title-card {
+    width: 48%;
+}
+
+/* form input bagian stats */
+.input-stats {
+    display: flex;
+    justify-content: space-between;
+    margin: 20px auto;
+}
+
+.card-input-stats {
+    width: 31%;
+}
+
+/* image drag and drop */
+.upload-image-container {
+    margin: 20px auto;
+    display: block;
+    text-align: center;
+}
+
+.upload-image-container h3 {
+    margin: 20px auto 10px;
+    text-transform: uppercase;
+    color: var(--color-mode);
+    font-family: var(--body-font);
+    font-size: 14px;
+    text-align: left;
+}
+
+#label-input-img {
+    width: 100%;
+    height: 100%;
+    border: 2px dashed var(--input-border);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+#label-input-img:hover {
+    border-color: var(--primary-color);
+    background-color: rgba(184, 122, 237, 0.05);
+}
+
+#image-view {
+    width: 100%;
+    height: 200px;
+    padding-top: 0;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#image-view img {
+    width: 100px;
+    height: auto;
+    object-fit: cover;
+}
+
+#image-view span {
+    padding-bottom: 20px;
+    display: block;
+    text-align: center;
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: 13px;
+    text-transform: none;
+}
+
+/* bagian ubah deskripsi karakter */
+.deskripsi-input textarea {
+    resize: none;
+    height: 100px;
+}
+
+/* bagian btn apply karakter */
+.container-btn {
+    margin: 20px auto;
+}
+
+.container-btn button {
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    width: 100%;
+    font-family: var(--body-font);
+    color: white;
+    font-size: 17px;
+    background-color: #5a10a0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.container-btn button:hover {
+    background-color: #6e20b8;
+    box-shadow: 0 4px 25px -3px rgba(139, 91, 196, 0.6);
+    transform: translateY(-2px);
+}
+
+.container-btn button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 10px -3px rgba(139, 91, 196, 0.4);
+}
+
+/* bagian skill manage */
+
+.skills-manage-container h3 {
+    color: var(--color-mode);
+    font-family: var(--headline-font);
+    font-size: 21px;
+}
+
+.skills-manage-container h3 i {
+    margin-right: 10px;
+    color: #5ba8b5;
+}
+
+.manage-skill-input {
+    margin: 20px auto;
+}
+
+.manage-skill-input label {
+    display: block;
+    text-transform: uppercase;
+    color: var(--color-mode);
+    font-family: var(--body-font);
+    font-size: 14px;
+}
+
+.manage-skill-input input {
+    padding: 10px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 7px;
+    color: var(--color-mode);
+    font-family: var(--body-font);
+    margin-top: 5px;
+    width: 70%;
+    margin-right: 10px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+
+    /* untuk light mode */
+    background-color: var(--input-light-mode);
+}
+
+.manage-skill-input button {
+    border: 1px solid var(--input-border);
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-family: var(--body-font);
+    background-color: var(--input-bg);
+    color: var(--color-mode);
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    /* untuk light mode */
+    background-color: var(--input-light-mode);
+}
+
+.manage-skill-input button:hover {
+    border-color: var(--primary-color);
+    background-color: var(--primary-dark);
+    color: #f0f0f0;
+}
+
+/* ganti mode light */
+.light-mode {
+    --body-dark-mode: #f8f6fb;
+    --content-dark-mode: #ffffff;
+    --primary-color: #9b50d6;
+    --primary-hover: #8540b8;
+    --primary-dark: rgba(155, 80, 214, 0.15);
+    --title-color: #7b3fa0;
+    --subtitle-color: #7e4a9e;
+    --text-color: #555555;
+    --color-mode: #1a1a1a;
+    --skill-bg: rgba(155, 80, 214, 0.12);
+    --skill-text: #5a2d82;
+
+    --input-light-mode: rgba(248, 245, 252, 0.9);
+    --input-bg: rgba(248, 245, 252, 0.9);
+    --input-border: rgba(155, 80, 214, 0.3);
+    --input-border-hover: rgba(155, 80, 214, 0.6);
+
+    --shadow-light-mode: 0px 4px 30px -12px rgba(155, 80, 214, 0.25);
+    --border-light-mode: 1px solid rgba(200, 180, 220, 0.4);
+    --box-shadow-btn: 0px 3px 25px -5px rgba(0, 0, 0, 0.2);
+    --role-mode: rgba(155, 80, 214, 0.12);
+    --header-border: rgba(200, 180, 220, 0.5);
+}
+
+.light-mode .card-stats .fa-heart {
+    color: #dc2626;
+}
+
+.light-mode .card-stats .fa-hand-fist {
+    color: #0284c7;
+}
+
+.light-mode .card-stats .fa-shield {
+    color: #4f62c9;
+}
+
+.light-mode .text-container #role-karakter:hover {
+    background-color: rgba(155, 80, 214, 0.25);
+    color: #4a1d6e;
+}
+
+.light-mode .list-skills span:hover {
+    background-color: rgba(155, 80, 214, 0.2);
+    color: #4a1d6e;
+}
+
+.light-mode .container-btn button {
+    background-color: #7b3fa0;
+}
+
+.light-mode .container-btn button:hover {
+    background-color: #6a2f8e;
+    box-shadow: 0 4px 25px -3px rgba(123, 63, 160, 0.4);
+}
+
+.light-mode header button {
+    background-color: #7b3fa0;
+}
+
+.light-mode header button:hover {
+    background-color: #6a2f8e;
+}
+
+.light-mode .manage-skill-input button:hover {
+    background-color: rgba(155, 80, 214, 0.15);
+    color: #4a1d6e;
+}
+
+.light-mode .skills-manage-container h3 i {
+    color: #3d8a96;
+}
+
+.light-mode .card-stats:hover {
+    box-shadow: 0 6px 25px -8px rgba(155, 80, 214, 0.35);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+/* Tablet — max-width: 768px */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 22px;
+        margin-left: 12px;
+    }
+
+    main {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .content-karakter {
+        flex-direction: column;
+    }
+
+    .profile-container {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+
+    .flex-column {
+        width: 100%;
+    }
+
+    .flex-container {
+        flex-direction: column;
+    }
+
+    form,
+    .skills-manage-container {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    form {
+        margin-bottom: 18px;
+    }
+
+    .container-img {
+        width: 180px;
+        height: 180px;
+    }
+
+    .text-container h2 {
+        font-size: 28px;
+    }
+
+    .card-stats {
+        padding: 10px 20px;
+        font-size: 20px;
+    }
+
+    .manage-skill-input input {
+        width: 65%;
+    }
+}
+
+/* Mobile — max-width: 480px */
+@media (max-width: 480px) {
+    header {
+        height: 58px;
+        line-height: 58px;
+    }
+
+    header h1 {
+        font-size: 18px;
+        margin-left: 10px;
+    }
+
+    header button {
+        width: 40px;
+        height: 40px;
+        font-size: 17px;
+        margin-right: 10px;
+    }
+
+    main {
+        margin: 15px auto;
+        padding: 0 10px;
+    }
+
+    .container-img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .text-container h2 {
+        font-size: 24px;
+    }
+
+    .text-container #title-karakter {
+        font-size: 14px;
+    }
+
+    .text-container #role-karakter {
+        padding: 6px 20px;
+        font-size: 13px;
+    }
+
+    .text-container #deskripsi-karakter {
+        font-size: 14px;
+    }
+
+    .stats-container {
+        gap: 8px;
+    }
+
+    .card-stats {
+        padding: 10px 12px;
+        font-size: 17px;
+        width: 31%;
+    }
+
+    .skill-active .judul-skills {
+        font-size: 18px;
+    }
+
+    .list-skills span {
+        font-size: 13px;
+        padding: 6px 12px;
+    }
+
+    .ubah-informasi .judul {
+        font-size: 22px;
+        margin: 30px auto;
+    }
+
+    .ubah-informasi .deskirpsi-judul-form {
+        margin: -25px auto 30px;
+        font-size: 15px;
+    }
+
+    form .input-nama-title {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .input-nama-title .name-title-card {
+        width: 100%;
+    }
+
+    .input-stats {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card-input-stats {
+        width: 100%;
+    }
+
+    form h3 {
+        font-size: 18px;
+    }
+
+    .skills-manage-container h3 {
+        font-size: 18px;
+    }
+
+    .manage-skill-input {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .manage-skill-input label {
+        width: 100%;
+    }
+
+    .manage-skill-input input {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .manage-skill-input button {
+        width: 100%;
+    }
+
+    .container-btn button {
+        font-size: 15px;
+        padding: 10px;
+    }
+
+    #image-view {
+        height: 160px;
+    }
+
+    #image-view img {
+        width: 80px;
+    }
+
+    #image-view span {
+        font-size: 12px;
+    }
+}

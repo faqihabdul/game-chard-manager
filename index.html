@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Buat dan kelola karakter fantasy game favoritmu. Atur stats HP/ATK/DEF, upload gambar karakter, dan tambahkan skill custom.">
+    <title>Fantasy Character Manager | Game Card</title>
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Fantasy Character Manager | Game Card">
+    <meta property="og:description"
+        content="Buat dan kelola karakter fantasy game favoritmu. Atur stats HP/ATK/DEF, upload gambar karakter, dan tambahkan skill custom.">
+    <meta property="og:image" content="img/sword-fantasy.jpg">
+    <meta property="og:locale" content="id_ID">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fantasy Character Manager | Game Card">
+    <meta name="twitter:description"
+        content="Buat dan kelola karakter fantasy game favoritmu. Atur stats HP/ATK/DEF, upload gambar karakter, dan tambahkan skill custom.">
+    <meta name="twitter:image" content="img/sword-fantasy.jpg">
+
+    <link rel="icon" href="img/sword-fantasy.jpg" type="image/jpeg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Fantasy Character Manager",
+        "description": "Buat dan kelola karakter fantasy game favoritmu. Atur stats HP/ATK/DEF, upload gambar karakter, dan tambahkan skill custom.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "inLanguage": "id"
+    }
+    </script>
+
+    <!-- link ke css -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- link aos css -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- link font awesome -->
+    <link rel="stylesheet" href="font_awesome/css/all.min.css">
+
+    <!-- link font headline - Libre Caslon Text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- link font body - Hanken Grotesk -->
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+    <header>
+        <h1 class="judul-web">Fantasy Character Manager</h1>
+
+        <div class="btn-mode">
+            <button id="ganti-mode" aria-label="Ganti Tema">
+                <i class="fa-solid fa-sun" id="ikon-mode"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- section content -->
+        <section class="content-karakter">
+
+            <!-- container profile -->
+            <article class="profile-container" data-aos="fade-up" data-aos-delay="100">
+                <div class="container-img">
+                    <img src="img/sword-fantasy.jpg"
+                        alt="Aether, The Eternal Mage — karakter mage fantasy dengan pedang" id="profile-pic"
+                        loading="lazy">
+                </div>
+
+                <div class="text-container">
+                    <h2 id="nama-karakter">Aether</h2>
+                    <p id="title-karakter">The Eternal Mage</p>
+                    <p id="role-karakter">Lighting</p>
+                    <p id="deskripsi-karakter">Seorang penyihir muda dari kota gembrot. Dia adalah anak dari pria
+                        berjubah hytam, dan gagah. Anak muda ini adalah pemegang rekor terbaik.</p>
+                </div>
+            </article>
+
+            <div class="flex-column">
+                <!-- container  stats-->
+                <section class="stats-container">
+                    <!-- hp -->
+                    <div class="card-stats" data-aos="fade-up" data-aos-delay="200">
+                        <div><i class="fa-solid fa-heart"></i></div>
+                        <div>
+                            <p id="hp-karakter">2000</p>
+                        </div>
+                    </div>
+                    <!-- atk -->
+                    <div class="card-stats" data-aos="fade-up" data-aos-delay="300">
+                        <div><i class="fa-solid fa-hand-fist"></i></div>
+                        <div>
+                            <p id="atk-karakter">2000</p>
+                        </div>
+                    </div>
+                    <!-- def -->
+                    <div class="card-stats" data-aos="fade-up" data-aos-delay="400">
+                        <div><i class="fa-solid fa-shield"></i></div>
+                        <div>
+                            <p id="def-karakter">2000</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="skill-active" data-aos="fade-up" data-aos-delay="500">
+                    <div class="judul-skills"><i class="fa-solid fa-wand-magic-sparkles"></i> active Skill</div>
+
+
+                    <div class="list-skills">
+                        <span>fireball</span>
+                        <span>maram</span>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- form untuk merubah informasi -->
+        <section class="ubah-informasi">
+            <h2 class="judul" data-aos="fade-up">Ubah Karakter</h2>
+            <p class="deskirpsi-judul-form" data-aos="fade-up" data-aos-delay="100">Ubah karakter sesuka kamu. </p>
+
+            <div class="flex-container">
+                <form action="">
+                    <h3 data-aos="fade-right"><i class="fa-solid fa-user-plus"></i> Create Your Own</h3>
+
+                    <div class="input-nama-title" data-aos="fade-right">
+                        <!-- nama -->
+                        <div class="name-title-card">
+                            <label for="input-nama">Nama</label>
+                            <input type="text" id="input-nama" placeholder="Nama Karakter">
+                        </div>
+
+                        <!-- title -->
+                        <div class="name-title-card">
+                            <label for="input-title">Title</label>
+                            <input type="text" id="input-title" placeholder="Title Karakter">
+                        </div>
+                    </div>
+
+                    <div class="input-stats" data-aos="fade-left">
+                        <!-- HP -->
+                        <div class="card-input-stats">
+                            <label for="input-hp">HP</label>
+                            <input type="text" id="input-hp" placeholder="2000">
+                        </div>
+                        <!-- ATK -->
+                        <div class="card-input-stats">
+                            <label for="input-atk">ATK</label>
+                            <input type="text" id="input-atk" placeholder="500">
+                        </div>
+                        <!-- DEF -->
+                        <div class="card-input-stats">
+                            <label for="input-def">DEF</label>
+                            <input type="text" id="input-def" placeholder="450">
+                        </div>
+                    </div>
+
+                    <div class="element-input" data-aos="fade-right">
+                        <label for="input-role">Role Karakter</label>
+                        <input type="text" id="input-role" placeholder="Role Karakter">
+                    </div>
+
+                    <div class="upload-image-container" data-aos="fade-left">
+                        <h3 class="judul-upload">Karakter Image</h3>
+                        <label for="input-img" id="label-input-img">
+                            <input type="file" id="input-img" accept="image/*" hidden>
+
+                            <div id="image-view">
+                                <img src="img/upload-img.png" alt="Ikon upload gambar karakter fantasy" loading="lazy">
+                                <span>Click or drag image to upload</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="deskripsi-input" data-aos="fade-up">
+                        <label for="ubah-deskripsi">deskripsi</label>
+                        <textarea name="" id="ubah-deskripsi" placeholder="Masukan cerita karakter..."></textarea>
+                    </div>
+
+                    <div class="container-btn" data-aos="zoom-in">
+                        <button type="button" id="btn-apply">Terapkan Karakter</button>
+                    </div>
+                </form>
+
+                <section class="skills-manage-container" data-aos="fade-left">
+                    <h3> <i class="fa-solid fa-gear"></i> Manage Skill</h3>
+
+                    <div class="manage-skill-input">
+                        <label for="skill-input">Skill Baru</label>
+                        <input type="text" id="skill-input" placeholder="Masukan skill baru">
+                        <button type="button" id="add-skill">+ ADD</button>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+    <!-- link aos js -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- link js -->
+    <script src="script.js"></script>
+</body>
+
+</html>
